@@ -1,0 +1,93 @@
+/* Backdrop sampled from the pixel desk: painted wall, window light, and stained wood. */
+:root {
+  --room-wall: #102f30;
+  --room-shadow: #0a2022;
+  --room-night: #0d2943;
+  --room-wood-edge: #98673d;
+  --room-ink: #f1f5e9;
+  --room-muted: #c0d5ce;
+  --room-pixels: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' shape-rendering='crispEdges'%3E%3Cpath fill='%23d4f7d1' fill-opacity='.047' d='M0 0h4v4H0zm12 8h4v4h-4zm20-4h4v4h-4zM4 28h4v4H4zm16-8h4v4h-4zm12 12h4v4h-4z'/%3E%3Cpath fill='%23000507' fill-opacity='.16' d='M4 4h4v4H4zm12 8h4v4h-4zm12 8h4v4h-4zm4 16h4v4h-4zM8 28h4v4H8z'/%3E%3C/svg%3E");
+  --room-grain: repeating-linear-gradient(0deg, #160f0b56 0 1px, transparent 1px 7px, #c8885532 7px 8px, transparent 8px 13px);
+  --room-wood: #34271e;
+}
+
+body {
+  background: var(--room-shadow);
+  color: var(--room-ink);
+}
+
+.site-header {
+  background: var(--room-pixels), linear-gradient(90deg, #0c2828, #133334 48%, #0c2332);
+  border-color: #527365;
+  box-shadow: inset 0 -2px #a3693b40;
+}
+
+.desk-hero {
+  background: var(--room-pixels),
+    radial-gradient(ellipse at 81% 15%, #2146616b, transparent 59%),
+    radial-gradient(ellipse at 15% 65%, #294d3a80, transparent 60%),
+    linear-gradient(125deg, #133638, #0d292b 67%, #10283a);
+  border-color: #705137;
+}
+.workstation {
+  --edge: #76caa9;
+  box-shadow: 0 12px 30px #050d10a8;
+}
+
+.tech-section {
+  background: var(--room-pixels),
+    radial-gradient(ellipse at 76% -10%, #34577561, transparent 58%),
+    radial-gradient(ellipse at 19% 90%, #33624770, transparent 65%),
+    linear-gradient(125deg, var(--room-wall), var(--room-shadow) 90%);
+  border-color: #5e5c42;
+}
+.tech-panel {
+  --fill: #102a29;
+  --edge: #678579;
+}
+.process {
+  --fill: #102928;
+  --edge: #847252;
+}
+.process-heading::before {
+  background: linear-gradient(90deg, #2d4938, #203a33);
+}
+
+.products-section {
+  background: var(--room-pixels),
+    radial-gradient(ellipse at 84% 0%, #2a4b6470, transparent 62%),
+    radial-gradient(ellipse at 6% 77%, #ad72392c, transparent 63%),
+    linear-gradient(110deg, #172f2e, var(--room-night));
+  border-bottom: 1px solid #655943;
+}
+.product-row {
+  --fill: #112b2c;
+  --edge: #88734d;
+}
+
+.contact-section {
+  background: var(--room-pixels),
+    radial-gradient(ellipse at 10% 18%, #8e653937, transparent 58%),
+    radial-gradient(ellipse at 90% 100%, #254c635e, transparent 60%),
+    linear-gradient(110deg, #112d2c, #0b2226);
+  border-top: 0;
+}
+.contact-card, .contact-map {
+  --fill: #112929;
+  --edge: #697b68;
+}
+
+.tech-panel p, .process p, .product-row p, .contact-card p, .contact-details dt, .about p {
+  color: var(--room-muted);
+}
+
+.about {
+  background: var(--room-grain),
+    radial-gradient(ellipse at 25% 0%, #92603942, transparent 72%),
+    linear-gradient(180deg, var(--room-wood), #211b18 70%);
+  border-top: 2px solid var(--room-wood-edge);
+  box-shadow: inset 0 1px #e0a56155;
+}
+.about-grid > div {
+  border-color: #8d6a4d;
+}
