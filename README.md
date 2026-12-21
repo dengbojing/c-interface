@@ -3,7 +3,6 @@
 重庆因特菲斯信息技术有限公司的官方网站。使用 React 和 Vite 构建，包含公司介绍、能力与案例、联系方式和地图。首页以 16-bit 像素风呈现，桌面上的 Bash 风格终端是浏览器内的交互演示，不执行真实系统命令。
 
 - 官网：[coci.uk](https://coci.uk/)
-- 备用地址：[Workers.dev](https://c-interface.dengbojing.workers.dev/)
 
 ## 本地开发
 
