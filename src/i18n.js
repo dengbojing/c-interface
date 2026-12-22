@@ -57,7 +57,7 @@ export const messages = {
         "用实际场景检验，根据反馈改进。"
       ]
     ],
-    "about": "一家专注于计算机软件与信息技术的科技公司。关注应用软件研发、业务数据与流程管理，以及不同系统之间的集成。",
+    "copyright": "因特菲斯 版权所有",
     "brand": "因特菲斯",
     "companyName": "重庆因特菲斯信息技术有限公司",
     "cases": {
@@ -133,7 +133,7 @@ export const messages = {
         "以實際情境檢驗，並依回饋改進。"
       ]
     ],
-    "about": "一家專注於電腦軟體與資訊科技的公司，致力於應用軟體開發、業務資料與流程管理，以及不同系統之間的整合。",
+    "copyright": "因特菲斯 版權所有",
     "brand": "因特菲斯",
     "companyName": "重慶因特菲斯信息技術有限公司",
     "cases": {
@@ -209,7 +209,7 @@ export const messages = {
         "Test in real scenarios and use feedback to make improvements."
       ]
     ],
-    "about": "Interface is a software and information technology company focused on application development, business data and workflows, and systems integration.",
+    "copyright": "Interface. All rights reserved.",
     "brand": "Interface",
     "companyName": "Chongqing Interface Information Technology Co., Ltd.",
     "cases": {

@@ -30,6 +30,8 @@ for (const { id, path } of locales) {
     assert.equal(organization.email, contact.email);
     assert.equal(organization.address, contact.address[id]);
     assert.equal(body.match(/<h1\b/g)?.length, 1);
+    const footer = body.match(/<footer\b[^>]*>(.*?)<\/footer>/s)[1].replace(/<[^>]+>/g, '');
+    assert.ok(footer.includes(`${t.companyName}© 2026 ${t.copyright}`));
     for (const text of [...t.hero, t.companyName, contact.email, contact.address[id]]) {
       assert.ok(body.includes(text), text);
     }

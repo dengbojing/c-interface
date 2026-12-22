@@ -115,7 +115,11 @@ function About({ t }) {
   return <footer id="about" className="about" aria-labelledby="about-title">
     <div className="shell about-grid">
       <a className="brand" href="#top" aria-label={t.toTop}><img className="pixel-icon brand-mark" src={interfaceMark} width="32" height="32" alt="" /><span>{t.brand}</span></a>
-      <div><h2 id="about-title">{t.nav[2]}</h2><p className="about-company">{t.companyName}</p><p>{t.about}</p></div>
+      <div>
+        <h2 id="about-title">{t.nav[2]}</h2>
+        <p className="about-company">{t.companyName}</p>
+        <p><small>© 2026 {t.copyright}</small></p>
+      </div>
       <a className="back-top mono" href="#top"><span aria-hidden="true">⌃</span> {t.toTop}</a>
     </div>
   </footer>;
