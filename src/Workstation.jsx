@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import illustration from './pixel-desk.webp';
-import { localDate, runCommand } from './terminal.js';
+import { runCommand } from './terminal.js';
+
+const initialLog = [{ id: -2, command: 'uname -n', output: runCommand('uname -n').output }];
 
 function BashPrompt() {
   return <span className="bash-prompt" aria-hidden="true"><span>guest@crt</span>:<span className="bash-path">~</span>$</span>;
@@ -8,16 +10,20 @@ function BashPrompt() {
 
 export function Workstation({ t, locale, children }) {
   const [input, setInput] = useState('');
-  const [log, setLog] = useState(() => [
-    { id: -2, command: 'uname -n', output: 'interface.uk' },
-    { id: -1, command: 'date +%F', output: localDate() },
-  ]);
+  const [log, setLog] = useState(initialLog);
   const logRef = useRef(null);
   const commandRef = useRef(null);
   const history = useRef([]);
   const position = useRef(null);
   const draft = useRef('');
   const nextId = useRef(0);
+
+  // The visitor's local date is only known after hydration.
+  useEffect(() => {
+    const command = 'date +%F';
+    const date = { id: -1, command, output: runCommand(command).output };
+    setLog((entries) => entries === initialLog ? [...entries, date] : entries);
+  }, []);
 
   useEffect(() => {
     const logElement = logRef.current;
@@ -68,7 +74,7 @@ export function Workstation({ t, locale, children }) {
         <div className="workspace-picture">
           <img src={illustration} width="1774" height="887" fetchPriority="high" alt={t.imageAlt} />
           <div className="crt-led" aria-hidden="true" />
-          <div className="crt-interface" onClick={focusPrompt}>
+          <div className="crt-interface" data-nosnippet="" onClick={focusPrompt}>
             <div className="bash-session bash-log" role="log" aria-label={t.bash.output} ref={logRef} tabIndex="0">
               {log.map(({ id, command, output }) => (
                 <div key={id} className="bash-entry">

@@ -1,14 +1,14 @@
 export const defaultLocale = 'zh-CN';
 export const locales = [
-  { id: 'zh-CN', label: '简体中文' },
-  { id: 'zh-TW', label: '繁體中文' },
-  { id: 'en', label: 'English' },
+  { id: 'zh-CN', label: '简体中文', path: '/' },
+  { id: 'zh-TW', label: '繁體中文', path: '/zh-tw/' },
+  { id: 'en', label: 'English', path: '/en/' },
 ];
 
 export const messages = {
   "zh-CN": {
-    "metaTitle": "因特菲斯｜计算机软件与信息技术",
-    "metaDescription": "因特菲斯专注于计算机软件与信息技术，关注应用软件研发、数据与流程管理，以及系统集成。",
+    "metaTitle": "重庆因特菲斯信息技术有限公司｜软件开发与系统集成",
+    "metaDescription": "重庆因特菲斯信息技术有限公司提供应用软件开发、业务数据与流程管理、系统集成服务。了解护理精灵的护理培训与考核功能，以及 IF 智能随访平台的患者随访、智能外呼与复诊提醒功能。",
     "language": "选择语言",
     "home": "因特菲斯 首页",
     "navigation": "主导航",
@@ -68,7 +68,8 @@ export const messages = {
       },
       "follow-up": {
         "name": "IF智能随访平台",
-        "description": "为医疗机构提供患者随访管理，支持随访规则、智能外呼和复诊提醒。"
+        "description": "为医疗机构提供患者随访管理，支持随访规则、智能外呼和复诊提醒。",
+        "link": "进入 IF 智能随访平台"
       }
     },
     "contact": {
@@ -82,8 +83,8 @@ export const messages = {
     }
   },
   "zh-TW": {
-    "metaTitle": "因特菲斯｜電腦軟體與資訊科技",
-    "metaDescription": "因特菲斯專注於電腦軟體與資訊科技，涵蓋應用軟體開發、資料與流程管理，以及系統整合。",
+    "metaTitle": "重慶因特菲斯信息技術有限公司｜軟體開發與系統整合",
+    "metaDescription": "重慶因特菲斯信息技術有限公司提供應用軟體開發、業務資料與流程管理、系統整合服務。了解護理精靈的護理培訓與考核功能，以及 IF 智能隨訪平台的病人追蹤、智慧外撥與回診提醒功能。",
     "language": "選擇語言",
     "home": "因特菲斯 首頁",
     "navigation": "主導覽",
@@ -143,7 +144,8 @@ export const messages = {
       },
       "follow-up": {
         "name": "IF智能隨訪平台",
-        "description": "為醫療機構提供病人追蹤管理，支援追蹤規則、智慧外撥與回診提醒。"
+        "description": "為醫療機構提供病人追蹤管理，支援追蹤規則、智慧外撥與回診提醒。",
+        "link": "進入 IF 智能隨訪平台"
       }
     },
     "contact": {
@@ -157,8 +159,8 @@ export const messages = {
     }
   },
   "en": {
-    "metaTitle": "Interface | Software and IT",
-    "metaDescription": "Interface develops application software and focuses on data, workflows, and systems integration.",
+    "metaTitle": "Chongqing Interface | Software Development and Systems Integration",
+    "metaDescription": "Chongqing Interface develops software and integrates business systems. Explore Nursing Genie for nurse training and IF Smart Follow-up for patient outreach.",
     "language": "Choose language",
     "home": "Interface home",
     "navigation": "Main navigation",
@@ -218,7 +220,8 @@ export const messages = {
       },
       "follow-up": {
         "name": "IF Smart Follow-up Platform",
-        "description": "Patient follow-up management for healthcare organizations, with configurable rules, automated outbound calls, and return-visit reminders."
+        "description": "Patient follow-up management for healthcare organizations, with configurable rules, automated outbound calls, and return-visit reminders.",
+        "link": "Open IF Smart Follow-up Platform"
       }
     },
     "contact": {
@@ -233,27 +236,44 @@ export const messages = {
   }
 };
 
-const valid = (value) => locales.some(({ id }) => id === value);
+const findLocale = (value) => locales.find(({ id }) => id === value);
 const storageKey = 'c-interface:locale';
 
-export function loadLocale() {
-  const requested = new URL(window.location.href).searchParams.get('lang');
-  if (valid(requested)) return requested;
-  try {
-    const remembered = window.localStorage.getItem(storageKey);
-    if (valid(remembered)) return remembered;
-  } catch {
-    // The page remains usable if storage is restricted.
-  }
-  return defaultLocale;
+export function resolveLocale(url, remembered) {
+  const path = url.pathname.replace(/\/index\.html$/, '/');
+  const route = path === '/'
+    ? findLocale(remembered)
+    : locales.find((locale) => locale.path === path || locale.path === path + '/');
+  return findLocale(url.searchParams.get('lang')) ?? route ?? findLocale(defaultLocale);
 }
 
-export function persistLocale(locale) {
-  if (!valid(locale)) return;
-  try { window.localStorage.setItem(storageKey, locale); } catch {}
+export function localeUrl(url, locale) {
+  const next = new URL(url);
+  next.pathname = locale.path;
+  next.searchParams.delete('lang');
+  return next;
+}
+
+export function loadLocale() {
   const url = new URL(window.location.href);
-  if (url.searchParams.get('lang') !== locale) {
-    url.searchParams.set('lang', locale);
-    window.history.replaceState(window.history.state, '', url);
+  let remembered;
+  try { remembered = window.localStorage.getItem(storageKey); } catch {}
+  const locale = resolveLocale(url, remembered);
+  if (url.searchParams.has('lang') || url.pathname !== locale.path) {
+    if (findLocale(url.searchParams.get('lang'))) rememberLocale(locale.id);
+    window.location.replace(localeUrl(url, locale));
+    return null;
   }
+  return locale.id;
+}
+
+function rememberLocale(id) {
+  try { window.localStorage.setItem(storageKey, id); } catch {}
+}
+
+export function selectLanguage(id) {
+  const locale = findLocale(id);
+  if (!locale) return;
+  rememberLocale(id);
+  window.location.replace(localeUrl(window.location.href, locale));
 }
