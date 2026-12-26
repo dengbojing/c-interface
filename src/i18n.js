@@ -7,6 +7,8 @@ export const locales = [
 
 export const messages = {
   "zh-CN": {
+    "connection": { "caption": "选择节点，了解技术方向" },
+    "lab": { "title": "实验室", "intro": "在个人技术博客中探索设计复盘、开发实践及交互实验。", "action": "访问技术博客" },
     "metaTitle": "重庆因特菲斯信息技术有限公司｜软件开发与系统集成",
     "metaDescription": "重庆因特菲斯信息技术有限公司提供应用软件开发、业务数据与流程管理、系统集成服务。了解护理精灵的护理培训与考核功能，以及 IF 智能随访平台的患者随访、智能外呼与复诊提醒功能。",
     "language": "选择语言",
@@ -83,6 +85,8 @@ export const messages = {
     }
   },
   "zh-TW": {
+    "connection": { "caption": "選擇節點，了解技術方向" },
+    "lab": { "title": "實驗室", "intro": "在個人技術部落格中探索設計回顧、開發實踐及互動實驗。", "action": "造訪技術部落格" },
     "metaTitle": "重慶因特菲斯信息技術有限公司｜軟體開發與系統整合",
     "metaDescription": "重慶因特菲斯信息技術有限公司提供應用軟體開發、業務資料與流程管理、系統整合服務。了解護理精靈的護理培訓與考核功能，以及 IF 智能隨訪平台的病人追蹤、智慧外撥與回診提醒功能。",
     "language": "選擇語言",
@@ -159,6 +163,8 @@ export const messages = {
     }
   },
   "en": {
+    "connection": { "caption": "Select a node to explore" },
+    "lab": { "title": "Lab", "intro": "Explore design retrospectives, engineering notes, and interactive experiments on the personal technical blog.", "action": "Visit the technical blog" },
     "metaTitle": "Chongqing Interface | Software Development and Systems Integration",
     "metaDescription": "Chongqing Interface develops software and integrates business systems. Explore Nursing Genie for nurse training and IF Smart Follow-up for patient outreach.",
     "language": "Choose language",

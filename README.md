@@ -6,7 +6,7 @@
 
 ## 本地开发
 
-需要 Node.js 20.19+（20.x）或 22.12+，以及 npm。
+需要 Node.js 22.13+，以及 npm（Astryx CLI 的最低版本要求）。
 
 ```bash
 npm ci
@@ -28,6 +28,20 @@ npm run preview
 - `src/cases.js`：案例入口。
 - `src/contact.js`：公司邮箱、联系地址和地图配置。
 - `src/Workstation.jsx`、`src/terminal.js`：首页终端与内置演示命令。
+- `src/ConnectionGraph.jsx`：可选中的数字线路节点与数据流动画。
+- `src/lab.js`：实验室跳转到个人博客；未来绑定 blog.coci.uk 后仅需更新该 URL。
+
+## AI 辅助界面开发
+
+项目在 React + Vite 上使用 Astryx 作为通用组件设计系统，自定义像素书房、终端、数字线路继续使用 CSS 和 SVG。项目内 CLI 固定版本，从本地精确查询需要的组件和示例：
+
+```bash
+npm run astryx -- component Button --detail brief
+npm run astryx -- search layout
+npm run astryx -- doctor
+```
+
+`AGENTS.md` 包含项目约定及 Astryx 查询工作流。仅按需读取组件文档，避免将全量组件参考放入 AI 上下文。CLI 的开发依赖使用固定的 htmlparser2 安全版本覆盖；升级 Astryx 时需复核该覆盖是否仍有必要。
 
 ## 搜索与预渲染
 

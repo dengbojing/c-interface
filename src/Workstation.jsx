@@ -73,6 +73,8 @@ export function Workstation({ t, locale, children }) {
         {children}
         <div className="workspace-picture">
           <img src={illustration} width="1774" height="887" fetchPriority="high" alt={t.imageAlt} />
+          <span className="hero-starlight" aria-hidden="true" />
+          <span className="hero-starlight hero-starlight--two" aria-hidden="true" />
           <div className="crt-led" aria-hidden="true" />
           <div className="crt-interface" data-nosnippet="" onClick={focusPrompt}>
             <div className="bash-session bash-log" role="log" aria-label={t.bash.output} ref={logRef} tabIndex="0">

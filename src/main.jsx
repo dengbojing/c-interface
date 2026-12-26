@@ -2,8 +2,11 @@ import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App.jsx';
 import { loadLocale, messages } from './i18n.js';
+import '@astryxdesign/core/astryx.css';
+import '@astryxdesign/theme-neutral/theme.css';
 import './styles.css';
 import './room.css';
+import './refinement.css';
 
 function mount() {
   const locale = loadLocale();

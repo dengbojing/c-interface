@@ -4,6 +4,10 @@ import { Workstation } from './Workstation.jsx';
 import { caseStudies } from './cases.js';
 import { contact, mapEmbedUrl, mapUrl } from './contact.js';
 import { locales, messages, selectLanguage } from './i18n.js';
+import { Button } from '@astryxdesign/core/Button';
+import { ConnectionGraph } from './ConnectionGraph.jsx';
+import { InterfaceTheme } from './astryx-theme.jsx';
+import { blogUrl } from './lab.js';
 
 const iconPaths = {
   code: <><path d="M5 5h22v3h2v16H3V8h2zM7 9v11h18V9z" fillRule="evenodd" /><path d="M10 13v3h3v-2h-1v-1zm11 0h-2v1h-1v2h3zM15 11h2v7h-2z" /><path d="M12 24h8v3h8v2H4v-2h8z" className="pixel-accent" /></>,
@@ -18,8 +22,7 @@ function PixelIcon({ name }) {
   return <svg className="pixel-icon" viewBox="0 0 32 32" fill="currentColor" shapeRendering="crispEdges" focusable="false" aria-hidden="true">{iconPaths[name]}</svg>;
 }
 
-const anchors = ['technology', 'cases', 'about', 'contact'];
-const directionIcons = ['code', 'data', 'integrate'];
+const anchors = ['technology', 'cases', 'lab', 'about', 'contact'];
 const stepIcons = ['list', 'code', 'check'];
 
 function SectionHeading({ id, label, english }) {
@@ -37,7 +40,7 @@ function Header({ t, locale }) {
       <div className="shell header-inner">
         <a href="#top" className="brand" aria-label={t.home}><img className="pixel-icon brand-mark" src={interfaceMark} width="32" height="32" alt="" /><span>{t.brand}</span></a>
         <div className="header-controls">
-          <nav aria-label={t.navigation}>{anchors.map((id, index) => <a key={id} href={'#' + id}>{t.nav[index]}</a>)}</nav>
+          <nav aria-label={t.navigation}>{anchors.map((id) => <a key={id} href={id === 'lab' ? blogUrl : '#' + id}>{id === 'lab' ? t.lab.title : t.nav[['technology', 'cases', 'about', 'contact'].indexOf(id)]}</a>)}</nav>
           <select className="language-select" aria-label={t.language} value={locale} onChange={(event) => selectLanguage(event.target.value)}>
             {locales.map(({ id, label }) => <option key={id} value={id} lang={id}>{label}</option>)}
           </select>
@@ -68,13 +71,7 @@ function Technology({ t, showEnglishLabels }) {
     <section id="technology" className="tech-section" aria-labelledby="technology-title">
       <div className="shell">
         <SectionHeading id="technology-title" label={t.nav[0]} english={showEnglishLabels && 'TECHNOLOGY'} />
-        <div className="tech-grid">
-          {t.directions.map(([title, text], index) => (
-            <article className="tech-panel notch" key={directionIcons[index]}>
-              <PixelIcon name={directionIcons[index]} /><div><h3>{title}</h3><p>{text}</p></div>
-            </article>
-          ))}
-        </div>
+        <ConnectionGraph t={t} PixelIcon={PixelIcon} />
         <section className="process notch" aria-labelledby="process-title">
           <div className="process-heading"><h3 id="process-title">{t.process}</h3>{showEnglishLabels && <span aria-hidden="true" className="mono">PROCESS</span>}</div>
           <ol>
@@ -125,6 +122,19 @@ function About({ t }) {
   </footer>;
 }
 
+function Lab({ t, showEnglishLabels }) {
+  return (
+    <section id="lab" className="lab-section" aria-labelledby="lab-title">
+      <div className="shell lab-shell">
+        <SectionHeading id="lab-title" label={t.lab.title} english={showEnglishLabels && 'LAB'} />
+        <div className="lab-copy"><p>{t.lab.intro}</p></div>
+        <Button className="lab-link" variant="secondary" size="lg" href={blogUrl} label={t.lab.action}
+          endContent={<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" strokeWidth="1.8" /></svg>} />
+      </div>
+    </section>
+  );
+}
+
 function Contact({ t, locale, showEnglishLabels }) {
   const copy = t.contact;
   const address = contact.address[locale] ?? contact.address['zh-CN'];
@@ -161,16 +171,17 @@ export function App({ locale }) {
   const showEnglishLabels = locale !== 'en';
 
   return (
-    <>
+    <InterfaceTheme>
       <a href="#main" className="skip-link">{t.skip}</a>
       <Header t={t} locale={locale} />
       <main id="main">
         <Hero t={t} locale={locale} />
         <Technology t={t} showEnglishLabels={showEnglishLabels} />
         <CaseStudies t={t} showEnglishLabels={showEnglishLabels} />
+        <Lab t={t} showEnglishLabels={showEnglishLabels} />
         <Contact t={t} locale={locale} showEnglishLabels={showEnglishLabels} />
       </main>
       <About t={t} />
-    </>
+    </InterfaceTheme>
   );
 }

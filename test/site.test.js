@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { caseStudies } from '../src/cases.js';
 import { contact } from '../src/contact.js';
+import { blogUrl } from '../src/lab.js';
 import { locales, localeUrl, messages, resolveLocale } from '../src/i18n.js';
 
 const origin = 'https://coci.uk';
@@ -35,6 +36,14 @@ for (const { id, path } of locales) {
     for (const text of [...t.hero, t.companyName, contact.email, contact.address[id]]) {
       assert.ok(body.includes(text), text);
     }
+    assert.ok(body.includes(blogUrl));
+    assert.ok(body.includes(t.lab.intro));
+    for (const [title, description] of t.directions) {
+      assert.ok(body.includes(title));
+      assert.ok(body.includes(description));
+    }
+    assert.equal(body.match(/aria-pressed="true"/g)?.length, 1);
+    assert.equal(body.match(/aria-pressed="false"/g)?.length, 2);
     for (const entry of caseStudies) {
       const product = t.cases[entry.id];
       assert.ok(body.includes(product.name));
