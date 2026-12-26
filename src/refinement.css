@@ -124,3 +124,132 @@
   .header-controls nav a { font-size:.86rem; }
 }
 @media(prefers-reduced-motion:reduce) { .trace-signal,.hero-starlight { animation:none; }.trace-signal { opacity:0!important; } }
+
+/* The desktop scene opens into a live PCB at its lower edge. The bridge carries
+   the same centre trace all the way into the real, interactive technology hub. */
+:root {
+  --circuit-substrate: #0d2b29;
+  --circuit-etched: #32685a;
+  --circuit-copper: #b1884d;
+}
+.desk-hero {
+  padding-top: clamp(.8rem, 1.6vw, 1.4rem);
+  padding-bottom: 0;
+  background: var(--room-pixels),
+    linear-gradient(180deg, #153638 0%, #102e32 50%, var(--circuit-substrate) 100%);
+}
+.hero-scene { position: relative; }
+@media (min-width: 851px) and (min-height: 550px) {
+  /* Leave a visible strip at the bottom of the initial desktop viewport. */
+  .hero-scene {
+    width: min(calc(100% - 2 * clamp(1.15rem,4vw,3.7rem)), var(--max), max(53rem, calc((100svh - 216px) * 2)));
+  }
+}
+.hero-scene .workstation { box-shadow: 0 8px 22px #061a1b66; }
+.circuit-bridge {
+  height: clamp(6.25rem, 15svh, 9rem);
+  position: relative;
+  isolation: isolate;
+  background: repeating-linear-gradient(0deg, #6ca68b09 0 1px, transparent 1px 16px),
+              repeating-linear-gradient(90deg, #6ca68b09 0 1px, transparent 1px 16px);
+}
+.circuit-bridge::before {
+  content: "";
+  position: absolute;
+  background: linear-gradient(180deg, #af87552b, #214f3e65 35%, transparent 100%);
+  inset: 0;
+  mask-image: linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  z-index: -1;
+}
+.bridge-art { display:block;width:100%;height:100%;overflow:visible; }
+.bridge-etched-track { fill:none;stroke:var(--circuit-etched);stroke-width:1.5;opacity:.7; }
+.bridge-track-shadow { fill:none;stroke:#041a1b;stroke-width:8;stroke-linejoin:bevel;opacity:.9; }
+.bridge-track { fill:none;stroke:var(--circuit-active);stroke-width:2.5;stroke-linejoin:bevel; }
+.bridge-packet { fill:none;stroke:#fff1b8;stroke-width:4;stroke-dasharray:6 94;animation:bridge-pulse 3.2s linear infinite; }
+.bridge-primary .bridge-packet { animation: bridge-main-pulse 4.2s linear infinite; }
+@keyframes bridge-main-pulse { 0% {stroke-dashoffset:0;opacity:0;} 4% {opacity:1;} 64% {stroke-dashoffset:-94;opacity:1;} 67%,100% {stroke-dashoffset:-100;opacity:0;} }
+.bridge-secondary .bridge-track { stroke:var(--circuit-copper);stroke-width:1.4; }
+.bridge-secondary .bridge-track-shadow { stroke-width:4; }
+.bridge-secondary .bridge-packet { stroke:var(--amber);stroke-width:2.5;animation-duration:4.8s;animation-delay:-1.2s; }
+.bridge-secondary--right .bridge-packet { animation-delay:-3s; }
+@keyframes bridge-pulse { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+.chip-shadow { fill:#061b1b; }
+.chip-pins { stroke:var(--circuit-copper);stroke-width:3;fill:none; }
+.chip-body { fill:#0c2425;stroke:#75ae90;stroke-width:1; }
+.chip-surface { fill:#16423b; }
+.chip-led { fill:var(--mint);animation:chip-pulse 2.8s steps(2,end) infinite; }
+.chip-amber { fill:var(--amber); }
+.bridge-pads { fill:#9c794b;opacity:.65; }
+.bridge-vias { fill:#183e36;stroke:#76af91;stroke-width:1.5; }
+.bridge-port,.bridge-exit { fill:#173c33;stroke:var(--mint);stroke-width:1.5; }
+@keyframes chip-pulse { 50% { opacity:.35; } }
+.bridge-route-mobile { display:none; }
+
+.tech-section {
+  padding-top:0;
+  position:relative;
+  background:var(--room-pixels),linear-gradient(180deg,var(--circuit-substrate),#102b37 100%);
+}
+.tech-section .tech-intro { position:relative;display:grid;grid-template-columns:minmax(0,1fr) 2px minmax(0,1fr);align-items:center;padding-block:clamp(1.1rem,2.6vw,2rem); }
+.tech-section .tech-intro .section-heading { margin:0;grid-column:1; }
+.tech-intro .section-heading i { display:none; }
+.tech-intro .section-heading div { flex:0 1 auto; }
+.tech-intro::after {
+  content:""; position:absolute;left:50%;width:2px;transform:translateX(-50%);
+  inset-block:0;background:var(--mint);box-shadow:0 0 5px #75f6d33a;
+}
+.tech-intro::before {
+  content:"";position:absolute;left:50%;transform:translateX(-50%);width:4px;height:14px;
+  background:#fff1b8;z-index:1;animation:trunk-pulse 4.2s linear infinite;
+}
+@keyframes trunk-pulse { 0%,64% {top:0;opacity:0;} 67% {opacity:1;} 94% {top:calc(100% - 14px);opacity:1;} 100% {top:calc(100% - 14px);opacity:0;} }
+.tech-section .connection-layout { grid-template-columns:1fr;gap:clamp(1.5rem,3vw,2.25rem); }
+.tech-section .circuit-board {
+  padding:0 clamp(.25rem,2.2vw,1.8rem) 0;
+  border:0;background:transparent;
+  grid-template-rows:auto clamp(3.5rem,7vw,6rem) auto;
+}
+.tech-section .circuit-hub {
+  position:relative;z-index:1;gap:.8rem;padding:.75rem 1.45rem;
+  border:2px solid var(--mint);background:#0d292a;
+  box-shadow:4px 4px #071c1b,inset 0 0 12px #75f6d312;
+}
+.tech-section .circuit-hub::before {
+  content:"";position:absolute;inset:-6px 16px auto;height:5px;
+  background:repeating-linear-gradient(90deg,var(--circuit-copper) 0 4px,transparent 4px 8px);
+}
+.tech-section .circuit-board { --node-gap:clamp(.5rem,3vw,2.5rem); }
+.tech-section .circuit-nodes { gap:var(--node-gap); }
+/* The wider SVG compensates for the grid gap and hits the exact node centres. */
+.tech-section .circuit-traces { width:calc(100% + var(--node-gap)); margin-inline:calc(var(--node-gap) / -2); }
+.tech-section .circuit-details {
+  display:grid;grid-template-columns:minmax(8rem,.7fr) minmax(0,2fr);
+  align-items:baseline;gap:.8rem 2rem;
+  border-left:0;border-top:1px solid #50857766;padding:1.15rem 0 0;min-height:0;
+}
+.tech-section .circuit-caption { margin:0;align-self:start; }
+.tech-section .circuit-detail { grid-column:2; }
+.tech-section .circuit-detail p { max-width:64ch;margin-top:.35rem; }
+.tech-section .circuit-detail h3 { font-size:clamp(1.2rem,2vw,1.65rem); }
+.tech-section .circuit-index { color:var(--amber);margin-bottom:.3rem; }
+@media (max-width:850px) {
+  .circuit-bridge {height:clamp(5.4rem,12svh,7rem);}
+  .bridge-route-desktop {display:none;}
+  .bridge-route-mobile {display:block;}
+  .bridge-components .bridge-pads,.bridge-components .bridge-chip {opacity:.7;}
+  .bridge-etched-track {stroke-width:1;}
+  .bridge-track-shadow {stroke-width:6;}
+  .bridge-secondary .bridge-track-shadow {stroke-width:3;}
+}
+@media (max-width:760px) {
+  .tech-section .circuit-details {grid-template-columns:1fr;gap:.65rem;min-height:8rem;}
+  .tech-section .circuit-detail {grid-column:1;}
+  .tech-intro .section-heading div {padding-left:0;}
+  .tech-intro .section-heading div::before {display:none;}
+  .tech-intro h2 {font-size:clamp(1.15rem,5.2vw,1.65rem);}
+  .tech-intro .section-heading span {font-size:.68rem;letter-spacing:.08em;}
+}
+@media (prefers-reduced-motion:reduce), (scripting:none) {
+  .bridge-packet,.bridge-primary .bridge-packet,.tech-intro::before {animation:none;opacity:0;}
+  .chip-led {animation:none;}
+}

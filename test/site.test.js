@@ -38,6 +38,11 @@ for (const { id, path } of locales) {
     }
     assert.ok(body.includes(blogUrl));
     assert.ok(body.includes(t.lab.intro));
+    // The visual transition is in the static first screen, before the technology hub.
+    const bridge = body.indexOf('class="circuit-bridge" aria-hidden="true"');
+    const tech = body.indexOf('id="technology"');
+    const hub = body.indexOf('class="circuit-hub"');
+    assert.ok(bridge > 0 && bridge < tech && tech < hub);
     for (const [title, description] of t.directions) {
       assert.ok(body.includes(title));
       assert.ok(body.includes(description));

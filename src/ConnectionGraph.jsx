@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import interfaceMark from './interface-mark.svg';
 
-const paths = ['M50 3 V26 H16.667 V100', 'M50 3 V100', 'M50 3 V26 H83.333 V100'];
+const paths = ['M50 0 V26 H16.667 V100', 'M50 0 V100', 'M50 0 V26 H83.333 V100'];
 
 export function ConnectionGraph({ t, PixelIcon }) {
   const [selected, setSelected] = useState(0);

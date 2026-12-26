@@ -6,6 +6,7 @@ import { contact, mapEmbedUrl, mapUrl } from './contact.js';
 import { locales, messages, selectLanguage } from './i18n.js';
 import { Button } from '@astryxdesign/core/Button';
 import { ConnectionGraph } from './ConnectionGraph.jsx';
+import { CircuitBridge } from './CircuitBridge.jsx';
 import { InterfaceTheme } from './astryx-theme.jsx';
 import { blogUrl } from './lab.js';
 
@@ -53,7 +54,7 @@ function Header({ t, locale }) {
 function Hero({ t, locale }) {
   return (
     <section className="hero desk-hero" aria-labelledby="hero-title">
-      <div className="shell">
+      <div className="shell hero-scene">
         <Workstation t={t} locale={locale}>
           <div className="hero-copy desk-copy">
             <h1 id="hero-title">{t.hero.map((line) => <span key={line}>{line}</span>)}</h1>
@@ -61,6 +62,7 @@ function Hero({ t, locale }) {
             <a className="primary-action" href="#technology">{t.heroAction} <span aria-hidden="true">›</span></a>
           </div>
         </Workstation>
+        <CircuitBridge />
       </div>
     </section>
   );
@@ -70,7 +72,7 @@ function Technology({ t, showEnglishLabels }) {
   return (
     <section id="technology" className="tech-section" aria-labelledby="technology-title">
       <div className="shell">
-        <SectionHeading id="technology-title" label={t.nav[0]} english={showEnglishLabels && 'TECHNOLOGY'} />
+        <div className="tech-intro"><SectionHeading id="technology-title" label={t.nav[0]} english={showEnglishLabels && 'TECHNOLOGY'} /></div>
         <ConnectionGraph t={t} PixelIcon={PixelIcon} />
         <section className="process notch" aria-labelledby="process-title">
           <div className="process-heading"><h3 id="process-title">{t.process}</h3>{showEnglishLabels && <span aria-hidden="true" className="mono">PROCESS</span>}</div>
