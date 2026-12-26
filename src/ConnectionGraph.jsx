@@ -32,13 +32,41 @@ export function ConnectionGraph({ t, PixelIcon }) {
       </div>
       <div className="circuit-details" aria-live="polite">
         <p className="circuit-caption mono">{t.connection.caption}</p>
-        {t.directions.map(([title, description], index) => (
-          <article id={`direction-${index}`} className={'circuit-detail' + (selected === index ? ' is-selected' : '')} key={icons[index]}>
-            <span className="circuit-index mono">0{index + 1} / 03</span>
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </article>
-        ))}
+        {t.directions.map(([title, description], index) => {
+          const detail = t.connection.details[index];
+          return (
+            <article id={`direction-${index}`} className={'circuit-detail' + (selected === index ? ' is-selected' : '')} key={icons[index]}>
+              <div className="direction-overview">
+                <span className="circuit-index mono">0{index + 1} / 03</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <p className="direction-intro">{detail.intro}</p>
+                <figure className="direction-flow">
+                  <figcaption className="mono">{t.connection.flow}</figcaption>
+                  <ol>
+                    {detail.flow.map((step, stepIndex) => (
+                      <li key={step}>
+                        <span className="flow-chip"><PixelIcon name={['list', icons[index], 'check'][stepIndex]} /></span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </figure>
+              </div>
+              <div className="direction-capabilities">
+                <h4>{t.connection.capabilities}</h4>
+                <ul>
+                  {detail.capabilities.map(([name, summary], capabilityIndex) => (
+                    <li key={name}>
+                      <span className="capability-number mono" aria-hidden="true">0{capabilityIndex + 1}</span>
+                      <div><strong>{name}</strong><p>{summary}</p></div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   );

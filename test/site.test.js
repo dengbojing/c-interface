@@ -47,6 +47,15 @@ for (const { id, path } of locales) {
       assert.ok(body.includes(title));
       assert.ok(body.includes(description));
     }
+    assert.equal(t.connection.details.length, t.directions.length);
+    for (const detail of t.connection.details) {
+      assert.ok(body.includes(detail.intro));
+      for (const [name, summary] of detail.capabilities) {
+        assert.ok(body.includes(name));
+        assert.ok(body.includes(summary));
+      }
+      for (const step of detail.flow) assert.ok(body.includes(step));
+    }
     assert.equal(body.match(/aria-pressed="true"/g)?.length, 1);
     assert.equal(body.match(/aria-pressed="false"/g)?.length, 2);
     for (const entry of caseStudies) {

@@ -7,7 +7,40 @@ export const locales = [
 
 export const messages = {
   "zh-CN": {
-    "connection": { "caption": "选择节点，了解技术方向" },
+    "connection": {
+      "caption": "选择节点，了解技术方向",
+      "capabilities": "实现方向",
+      "flow": "典型实现路径",
+      "details": [
+        {
+          "intro": "从业务需求出发，兼顾使用体验、系统可维护性与后续扩展。",
+          "capabilities": [
+            ["Web 与移动应用","构建面向用户的多端应用、业务管理平台与内部工具。"],
+            ["交互与业务界面","将复杂操作拆解为清晰的页面、表单和任务流程。"],
+            ["模块化开发","通过组件复用、职责划分和持续迭代，让软件更易维护。"]
+          ],
+          "flow": ["业务需求","应用设计","软件交付"]
+        },
+        {
+          "intro": "把信息结构、处理规则与工作流程连接起来，让数据真正服务于业务。",
+          "capabilities": [
+            ["数据建模","梳理实体关系、字段与规则，建立清晰和可扩展的数据结构。"],
+            ["流程自动化","将重复性任务、状态流转和通知统一为可追踪的业务流程。"],
+            ["查询与分析","通过检索、统计和可视化，将业务记录转化为可理解的信息。"]
+          ],
+          "flow": ["数据输入","规则处理","信息输出"]
+        },
+        {
+          "intro": "让不同应用、服务与数据源通过明确的接口协作，减少系统之间的信息孤岛。",
+          "capabilities": [
+            ["接口与协议","定义 API 契约、数据格式和交互规则，降低系统之间的耦合。"],
+            ["数据交换与同步","设计服务适配、消息传递及数据同步机制，连接不同业务系统。"],
+            ["可靠性与可观测性","通过异常处理、重试策略和日志跟踪，提高集成链路的可维护性。"]
+          ],
+          "flow": ["系统 A","接口适配","系统 B"]
+        }
+      ]
+    },
     "lab": { "title": "实验室", "intro": "在个人技术博客中探索设计复盘、开发实践及交互实验。", "action": "访问技术博客" },
     "metaTitle": "重庆因特菲斯信息技术有限公司｜软件开发与系统集成",
     "metaDescription": "重庆因特菲斯信息技术有限公司提供应用软件开发、业务数据与流程管理、系统集成服务。了解护理精灵的护理培训与考核功能，以及 IF 智能随访平台的患者随访、智能外呼与复诊提醒功能。",
@@ -85,7 +118,40 @@ export const messages = {
     }
   },
   "zh-TW": {
-    "connection": { "caption": "選擇節點，了解技術方向" },
+    "connection": {
+      "caption": "選擇節點，了解技術方向",
+      "capabilities": "實作方向",
+      "flow": "典型實作路徑",
+      "details": [
+        {
+          "intro": "從業務需求出發，兼顧使用體驗、系統可維護性與後續擴充。",
+          "capabilities": [
+            ["Web 與行動應用","建置面向使用者的多端應用、業務管理平台與內部工具。"],
+            ["互動與業務介面","將複雜操作拆解為清晰的頁面、表單和任務流程。"],
+            ["模組化開發","透過元件重用、職責劃分和持續迭代，讓軟體更易維護。"]
+          ],
+          "flow": ["業務需求","應用設計","軟體交付"]
+        },
+        {
+          "intro": "把資訊結構、處理規則與工作流程連接起來，讓資料真正服務於業務。",
+          "capabilities": [
+            ["資料建模","梳理實體關係、欄位與規則，建立清晰和可擴充的資料結構。"],
+            ["流程自動化","將重複性任務、狀態流轉和通知統一為可追蹤的業務流程。"],
+            ["查詢與分析","透過檢索、統計和視覺化，將業務紀錄轉化為可理解的資訊。"]
+          ],
+          "flow": ["資料輸入","規則處理","資訊輸出"]
+        },
+        {
+          "intro": "讓不同應用、服務與資料來源透過明確的介面協作，減少系統之間的資訊孤島。",
+          "capabilities": [
+            ["介面與協定","定義 API 契約、資料格式和互動規則，降低系統之間的耦合。"],
+            ["資料交換與同步","設計服務轉接、訊息傳遞及資料同步機制，連接不同業務系統。"],
+            ["可靠性與可觀測性","透過例外處理、重試策略和日誌追蹤，提高整合鏈路的可維護性。"]
+          ],
+          "flow": ["系統 A","介面轉接","系統 B"]
+        }
+      ]
+    },
     "lab": { "title": "實驗室", "intro": "在個人技術部落格中探索設計回顧、開發實踐及互動實驗。", "action": "造訪技術部落格" },
     "metaTitle": "重慶因特菲斯信息技術有限公司｜軟體開發與系統整合",
     "metaDescription": "重慶因特菲斯信息技術有限公司提供應用軟體開發、業務資料與流程管理、系統整合服務。了解護理精靈的護理培訓與考核功能，以及 IF 智能隨訪平台的病人追蹤、智慧外撥與回診提醒功能。",
@@ -163,7 +229,40 @@ export const messages = {
     }
   },
   "en": {
-    "connection": { "caption": "Select a node to explore" },
+    "connection": {
+      "caption": "Select a node to explore",
+      "capabilities": "Implementation areas",
+      "flow": "Typical implementation flow",
+      "details": [
+        {
+          "intro": "Starting with business needs, we balance user experience, maintainability, and room for future growth.",
+          "capabilities": [
+            ["Web and mobile apps","Build cross-device applications, business management platforms, and internal tools."],
+            ["Interaction and interfaces","Break complex operations into clear screens, forms, and task flows."],
+            ["Modular development","Use reusable components, separation of concerns, and iteration to keep software maintainable."]
+          ],
+          "flow": ["Business needs","App design","Delivery"]
+        },
+        {
+          "intro": "Connect information structures, processing rules, and workflows so data can support business operations.",
+          "capabilities": [
+            ["Data modeling","Define entities, fields, relationships, and rules for clear, extensible data structures."],
+            ["Workflow automation","Bring repetitive tasks, state transitions, and notifications into traceable workflows."],
+            ["Queries and analysis","Use search, reporting, and visualization to turn business records into understandable information."]
+          ],
+          "flow": ["Data input","Rule processing","Information output"]
+        },
+        {
+          "intro": "Connect applications, services, and data sources through clear interfaces to reduce information silos.",
+          "capabilities": [
+            ["Interfaces and protocols","Define API contracts, data formats, and interaction rules to reduce coupling."],
+            ["Data exchange and synchronization","Design service adapters, messaging, and data synchronization across business systems."],
+            ["Reliability and observability","Use error handling, retry strategies, and logging to make integration paths easier to maintain."]
+          ],
+          "flow": ["System A","Interface adapter","System B"]
+        }
+      ]
+    },
     "lab": { "title": "Lab", "intro": "Explore design retrospectives, engineering notes, and interactive experiments on the personal technical blog.", "action": "Visit the technical blog" },
     "metaTitle": "Chongqing Interface | Software Development and Systems Integration",
     "metaDescription": "Chongqing Interface develops software and integrates business systems. Explore Nursing Genie for nurse training and IF Smart Follow-up for patient outreach.",

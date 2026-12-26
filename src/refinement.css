@@ -253,3 +253,44 @@
   .bridge-packet,.bridge-primary .bridge-packet,.tech-intro::before {animation:none;opacity:0;}
   .chip-led {animation:none;}
 }
+
+/* The node detail is a compact engineering readout, not another row of cards. */
+.tech-section .circuit-details { display:block; padding-top:clamp(1.2rem,2.2vw,1.7rem); min-height:0; }
+.tech-section .circuit-caption { margin-bottom:clamp(.9rem,1.8vw,1.35rem); }
+.tech-section .circuit-detail.is-selected {
+  display:grid;grid-template-columns:minmax(0, .95fr) minmax(0, 1.25fr);
+  gap:clamp(1.6rem,4vw,4.4rem);align-items:start;
+}
+.direction-overview { min-width:0; }
+.tech-section .circuit-detail h3 {font-size:clamp(1.6rem,2.6vw,2.3rem);margin-bottom:.55rem;}
+.tech-section .circuit-detail p { font-size:clamp(.94rem,1.2vw,1.08rem);line-height:1.65; }
+.tech-section .circuit-detail .direction-intro {margin-top:.65rem;color:var(--room-muted);}
+.direction-flow {margin-top:1.35rem;padding-top:.9rem;border-top:1px solid #56877955;}
+.direction-flow figcaption {color:var(--mint);font-size:.75rem;letter-spacing:.05em;margin-bottom:.8rem;}
+.direction-flow ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;gap:.85rem;}
+.direction-flow li {position:relative;display:flex;flex-direction:column;align-items:center;gap:.45rem;text-align:center;min-width:0;color:var(--room-ink);font-size:.82rem;line-height:1.35;}
+.flow-chip {display:grid;place-items:center;width:2.8rem;aspect-ratio:1;background:#0b2828;border:1px solid #62bd9b;box-shadow:3px 3px #061e1d;position:relative;z-index:1;}
+.flow-chip .pixel-icon {width:1.5rem;height:1.5rem;}
+.direction-flow li:not(:last-child)::after {
+  content:"";position:absolute;top:1.4rem;left:calc(50% + 1.4rem);width:calc(100% + .85rem - 2.8rem);height:2px;
+  background: repeating-linear-gradient(90deg,var(--circuit-copper) 0 5px, transparent 5px 9px);
+}
+.direction-capabilities {min-width:0;border-left:1px solid #56877966;padding-left:clamp(1rem,2.5vw,2.3rem);}
+.direction-capabilities h4 {margin:0 0 .35rem;color:var(--mint);font:inherit;font-weight:700;}
+.direction-capabilities ul {list-style:none;padding:0;}
+.direction-capabilities li {display:grid;grid-template-columns:2.15rem minmax(0,1fr);gap:.7rem;align-items:baseline;padding:.82rem 0;border-bottom:1px solid #56877944;}
+.direction-capabilities li:last-child {border-bottom:0;padding-bottom:0;}
+.capability-number {color:var(--amber);font-size:.83rem;letter-spacing:.08em;}
+.direction-capabilities strong {color:var(--room-ink);font-size:clamp(1rem,1.35vw,1.16rem);}
+.tech-section .direction-capabilities p {margin:.28rem 0 0;}
+@media (max-width:760px) {
+  .tech-section .circuit-detail.is-selected {grid-template-columns:1fr;gap:1.5rem;}
+  .direction-capabilities {border-left:0;border-top:1px solid #56877966;padding:1rem 0 0;}
+  .direction-capabilities li {padding:.7rem 0;grid-template-columns:1.55rem minmax(0,1fr);}
+}
+@media (scripting:none) {
+  .tech-section .circuit-detail:not(.is-selected) {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:clamp(1.6rem,4vw,4.4rem);margin-top:2rem;border-top:1px solid #56877966;padding-top:1.35rem;}
+}
+@media (scripting:none) and (max-width:760px) {
+ .tech-section .circuit-detail:not(.is-selected) {grid-template-columns:1fr;gap:1.5rem;}
+}
